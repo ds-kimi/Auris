@@ -1,0 +1,62 @@
+Auris License
+
+Copyright (c) 2026 ds-kimi. All rights not expressly granted are reserved.
+
+This license applies to Auris version 1.4.0 and every later version.
+Earlier versions remain under the MIT License they were released with.
+
+1. Free use
+
+   You may use, copy and modify Auris, at no cost, to run it on any Garry's
+   Mod server, including servers that earn money (donations, VIP ranks,
+   in-game shops). You may publish free addons ("submodules") that use the
+   Auris API, under the license of your choice.
+
+2. No commercial products or services
+
+   Without prior written permission from the copyright holder, you may not:
+
+   a. sell, license or rent Auris, a modified version of it, or any part of
+      its source code or binaries;
+   b. include, bundle, embed or port Auris, or any part of its source code,
+      into a product or service that is sold, licensed or offered for a fee
+      (for example a paid addon, script, module or hosting package);
+   c. make a paid product or service depend on Auris, require it, or direct
+      its customers to install Auris to obtain features of that product or
+      service;
+   d. offer Auris, or a service built on it, as a paid service to third
+      parties.
+
+3. Redistribution
+
+   You may redistribute Auris and modified versions free of charge, provided
+   that this license is included unchanged, the copyright notice is kept,
+   and modified versions are clearly marked as modified.
+
+4. Third-party components
+
+   Auris includes third-party software (for example whisper.cpp, ggml, Opus,
+   sherpa-onnx and speech models). Each of them remains under its own
+   license, and nothing in this license restricts the rights those licenses
+   grant.
+
+5. Termination
+
+   If you break this license, your rights under it end automatically. They
+   are restored if you stop the violation within 30 days of a written
+   notice from the copyright holder, unless it is your second violation.
+
+6. Commercial licensing
+
+   For any use excluded by section 2, contact the copyright holder for a
+   commercial license.
+
+7. No warranty
+
+   AURIS IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH AURIS OR THE USE OR OTHER
+   DEALINGS IN AURIS.
