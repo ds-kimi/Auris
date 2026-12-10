@@ -273,7 +273,7 @@ To add yours: follow the [publishing guide in API.md](API.md#publishing-your-sub
 Auris is free to run on any server, including servers that earn money. It
 may not be sold, bundled into a paid product or service, or required by
 one, without written permission. Full terms in [LICENSE](LICENSE). Versions
-before 1.4.0 stay under MIT.
+before 1.4.0 are no longer maintained or distributed.
 
 ## Star history
 
