@@ -149,8 +149,8 @@ jobs:
         shell: bash
         run: |
           cd garrysmod_common
-          # pinned for reproducible builds; this branch needs premake beta6+ (multiprocessorcompile)
-          git fetch origin 7099a82d31aa337138a808ba63c1ac446454f27f
+          # pinned: upstream force-pushed this branch on 2026-11-22 onto premake beta6+ APIs
+          git fetch origin 069a789df06d675d294961a20e8736aa070bd355
           git checkout -B x86-64-support-sourcesdk FETCH_HEAD
           git submodule update --init --recursive
 
@@ -177,7 +177,7 @@ jobs:
 
       - name: Download premake5
         run: |
-          $url = "https://github.com/premake/premake-core/releases/download/v5.0.0-beta7/premake-5.0.0-beta7-windows.zip"
+          $url = "https://github.com/premake/premake-core/releases/download/v5.0.0-beta4/premake-5.0.0-beta4-windows.zip"
           Invoke-WebRequest $url -OutFile premake5.zip
           Expand-Archive premake5.zip -DestinationPath premake5_bin
           echo "${{ github.workspace }}\premake5_bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
@@ -384,8 +384,8 @@ jobs:
       - name: Switch garrysmod_common to x86-64-support-sourcesdk
         run: |
           cd garrysmod_common
-          # pinned for reproducible builds; this branch needs premake beta6+ (multiprocessorcompile)
-          git fetch origin 7099a82d31aa337138a808ba63c1ac446454f27f
+          # pinned: upstream force-pushed this branch on 2026-11-22 onto premake beta6+ APIs
+          git fetch origin 069a789df06d675d294961a20e8736aa070bd355
           git checkout -B x86-64-support-sourcesdk FETCH_HEAD
           git submodule update --init --recursive
 
@@ -427,8 +427,8 @@ jobs:
 
       - name: Download premake5
         run: |
-          wget -q https://github.com/premake/premake-core/releases/download/v5.0.0-beta7/premake-5.0.0-beta7-linux.tar.gz
-          tar -xzf premake-5.0.0-beta7-linux.tar.gz
+          wget -q https://github.com/premake/premake-core/releases/download/v5.0.0-beta4/premake-5.0.0-beta4-linux.tar.gz
+          tar -xzf premake-5.0.0-beta4-linux.tar.gz
           chmod +x premake5
           echo "${{ github.workspace }}" >> $GITHUB_PATH
 
@@ -547,8 +547,8 @@ jobs:
         shell: bash
         run: |
           cd garrysmod_common
-          # pinned for reproducible builds; this branch needs premake beta6+ (multiprocessorcompile)
-          git fetch origin 7099a82d31aa337138a808ba63c1ac446454f27f
+          # pinned: upstream force-pushed this branch on 2026-11-22 onto premake beta6+ APIs
+          git fetch origin 069a789df06d675d294961a20e8736aa070bd355
           git checkout -B x86-64-support-sourcesdk FETCH_HEAD
           git submodule update --init --recursive
 
@@ -568,7 +568,7 @@ jobs:
 
       - name: Download premake5
         run: |
-          $url = "https://github.com/premake/premake-core/releases/download/v5.0.0-beta7/premake-5.0.0-beta7-windows.zip"
+          $url = "https://github.com/premake/premake-core/releases/download/v5.0.0-beta4/premake-5.0.0-beta4-windows.zip"
           Invoke-WebRequest $url -OutFile premake5.zip
           Expand-Archive premake5.zip -DestinationPath premake5_bin
           echo "${{ github.workspace }}\premake5_bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
@@ -652,8 +652,8 @@ jobs:
       - name: Switch garrysmod_common to x86-64-support-sourcesdk
         run: |
           cd garrysmod_common
-          # pinned for reproducible builds; this branch needs premake beta6+ (multiprocessorcompile)
-          git fetch origin 7099a82d31aa337138a808ba63c1ac446454f27f
+          # pinned: upstream force-pushed this branch on 2026-11-22 onto premake beta6+ APIs
+          git fetch origin 069a789df06d675d294961a20e8736aa070bd355
           git checkout -B x86-64-support-sourcesdk FETCH_HEAD
           git submodule update --init --recursive
 
@@ -671,8 +671,8 @@ jobs:
 
       - name: Download premake5
         run: |
-          wget -q https://github.com/premake/premake-core/releases/download/v5.0.0-beta7/premake-5.0.0-beta7-linux.tar.gz
-          tar -xzf premake-5.0.0-beta7-linux.tar.gz
+          wget -q https://github.com/premake/premake-core/releases/download/v5.0.0-beta4/premake-5.0.0-beta4-linux.tar.gz
+          tar -xzf premake-5.0.0-beta4-linux.tar.gz
           chmod +x premake5
           echo "${{ github.workspace }}" >> $GITHUB_PATH
 
