@@ -191,6 +191,23 @@ openai_model   = "whisper-1", -- or gpt-4o-mini-transcribe / gpt-4o-transcribe
 
 Whisper.cpp is not loaded and the worker thread is not spawned in remote mode — the Steam voice detour still runs, captured Opus is still decoded to float32 PCM, but transcription happens entirely at `https://api.openai.com/v1/audio/transcriptions`. See [OpenAI's speech-to-text docs](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl) for pricing and model options.
 
+### Capture-only mode
+
+Capture-only mode is for servers that want the voice audio but no transcripts, such as replay addons. Auris intercepts voice and hands each finished utterance to addons. It never loads whisper or ONNX, starts no worker pool and needs no model file.
+
+It turns on in two ways:
+
+- **Explicitly**, with `capture_only = true` in `config.lua` or `auris_capture_only 1`. This setting overrides `openai_api_key`.
+- **Automatically**, when the local backend is selected but its model file (or ONNX model folder) is missing, or the CPU lacks AVX2/FMA/F16C. Instead of failing to init, Auris prints one line saying it is running capture-only and why.
+
+Each utterance arrives through the `Auris_Voice` hook (`Auris.SubscribeVoice`) as raw 16 kHz mono float32 PCM. `preserve_timeline`, `Auris.SetFilter`, the rate limit, `Auris_VoiceEnd` and sv_lan speaker keys all behave as in the other modes. `Auris.Mode()` returns `"capture"`.
+
+Without a model:
+
+- There is no text: `Auris_Transcription` never fires, so the bundled logger, subtitles and discord submodules stay silent.
+- The energy gate (`vad_thold`) still drops silent clips. The Silero gate still runs if `ggml-silero-v6.2.0.bin` is present: it needs only that file, not a speech model. In this mode Silero runs on the main thread when a player stops talking, and its cost grows with the clip length (not benchmarked yet). It only decides whether a clip is delivered and never crops it. Without the file, only the energy gate applies.
+- The mode is chosen once per boot. A model added later is picked up on the next map change or restart, not by `lua_refresh`.
+
 ---
 
 ## Submodule API
@@ -250,6 +267,13 @@ See [API.md](API.md) for the complete API, subscriber name conventions, version 
 To add yours: follow the [publishing guide in API.md](API.md#publishing-your-submodule), then open a [Submit Submodule](https://github.com/ds-kimi/Auris/issues/new?template=submodule.yml) issue.
 
 ---
+
+## License
+
+Auris is free to run on any server, including servers that earn money. It
+may not be sold, bundled into a paid product or service, or required by
+one, without written permission. Full terms in [LICENSE](LICENSE). Versions
+before 1.4.0 stay under MIT.
 
 ## Star history
 

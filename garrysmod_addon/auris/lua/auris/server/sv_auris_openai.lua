@@ -54,6 +54,7 @@ end
 ---@param key integer voice buffer key (negative = entity index, sv_lan)
 local function dispatch(sid, text, audio, key)
     local ply = Auris.PlayerForResult(sid, key)
+    Auris.FireVoice(ply, sid, audio, key)
     hook.Run("Auris_Transcription", ply, sid, text, audio)
 end
 

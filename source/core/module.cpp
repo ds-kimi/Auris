@@ -32,6 +32,9 @@ GMOD_MODULE_OPEN() {
     RegisterFunction(LUA, "SetPreserveTimeline", Whisper_SetPreserveTimeline);
     RegisterFunction(LUA, "PreservesTimeline", Whisper_PreservesTimeline);
     RegisterFunction(LUA, "GetStats", Whisper_GetStats);
+    RegisterFunction(LUA, "FlushCapture", Whisper_FlushCapture);
+    RegisterFunction(LUA, "CpuSupported", Whisper_CpuSupported);
+    RegisterFunction(LUA, "LocalModelPresent", Whisper_LocalModelPresent);
 
     LUA->PushString("VERSION");
     LUA->PushString(AURIS_VERSION);

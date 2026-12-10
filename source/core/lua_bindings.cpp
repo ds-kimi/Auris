@@ -9,6 +9,7 @@
 #include "util/debug_log.h"
 #include "transcribe/worker_placement.h"
 #include "audio/voice_key.h"
+#include "vad/capture_gate.h"
 
 using namespace GarrysMod::Lua;
 
@@ -110,6 +111,7 @@ LUA_FUNCTION(Whisper_Shutdown) {
     UninstallVoiceHook();
     ShutdownSteamVoiceDecoder();
     ShutdownWhisper();
+    ShutdownCaptureGate();
     return 0;
 }
 

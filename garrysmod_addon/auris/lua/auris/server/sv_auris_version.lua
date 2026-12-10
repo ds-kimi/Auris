@@ -4,4 +4,4 @@
 Auris = Auris or {}
 
 ---@type string
-Auris.VERSION = "1.2.2"
+Auris.VERSION = "1.3.0"

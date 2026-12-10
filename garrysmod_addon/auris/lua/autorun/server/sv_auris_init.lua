@@ -28,12 +28,14 @@ Auris.LoadConfig()
 
 include("auris/server/sv_auris_sanitize.lua")
 include("auris/server/sv_auris_sanitize_cpu.lua")
+include("auris/server/sv_auris_mode.lua")
 include("auris/server/sv_auris_boot.lua")
 Auris.Boot()
 
 -- Player lookup must load before feed/openai and poll in case a result
 -- arrives before the player lookup function exists.
 include("auris/server/sv_auris_player.lua")
+include("auris/server/sv_auris_voice.lua")
 include("auris/server/sv_auris_openai.lua")
 include("auris/server/sv_auris_feed.lua")
 

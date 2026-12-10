@@ -15,3 +15,6 @@ extern int Whisper_GetConfig(lua_State* L);
 extern int Whisper_SetPreserveTimeline(lua_State* L);
 extern int Whisper_PreservesTimeline(lua_State* L);
 extern int Whisper_GetStats(lua_State* L);
+extern int Whisper_FlushCapture(lua_State* L);
+extern int Whisper_CpuSupported(lua_State* L);
+extern int Whisper_LocalModelPresent(lua_State* L);

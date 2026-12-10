@@ -30,9 +30,12 @@ net.Receive("auris_end_voice", function(_, ply)
         end
     end
     if hook.Run("Auris_VoiceEnd", ply) == true then return end
-    -- Branch between backends: non-empty key flips the whole pipeline to
-    -- the OpenAI HTTP path and skips the whisper.cpp worker entirely.
-    if Auris._config.openai_api_key ~= "" then
+    -- Mode is fixed at boot: capture hands the audio out directly, remote
+    -- sends it to OpenAI, local queues it for the whisper/ONNX workers.
+    local mode = Auris.Mode()
+    if mode == "capture" then
+        Auris.DeliverCapture(ply)
+    elseif mode == "remote" then
         Auris.SubmitRemote(ply)
     else
         auris.Flush(Auris.VoiceKey(ply))

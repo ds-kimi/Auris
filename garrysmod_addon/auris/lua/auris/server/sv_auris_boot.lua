@@ -93,36 +93,45 @@ local function buildWhisperConfig(cfg)
     }
 end
 
+-- _G survives lua_refresh (the Auris table does not): the C++ module keeps
+-- the pipeline it was started with, so the mode is not re-resolved when a
+-- model file appears later. A map change or restart picks it up.
+---@param cfg table
+---@return boolean ok false when the module could not start
+local function startModule(cfg)
+    if _G.__AurisInitDone then return true end
+    local mode, reason = Auris.ResolveMode(cfg)
+    -- remote and capture both skip whisper/ONNX: only the voice decoder starts
+    if not auris.Init(cfg.model, mode ~= "local") then
+        ErrorNoHalt("[Auris] Failed to init (model: " .. tostring(cfg.model) .. ")\n")
+        return false
+    end
+    if mode == "capture" then
+        MsgC(Color(255, 200, 80), "[Auris] Running capture-only (" .. reason .. "): voice audio goes to Auris_Voice, nothing is transcribed\n")
+    end
+    _G.__AurisInitDone, _G.__AurisMode = true, mode
+    return true
+end
+
 function Auris.Boot()
     local cfg = Auris._config
-    -- Remote backend still needs the Steam voice detour to decode Opus,
-    -- but whisper.cpp and its worker thread are skipped entirely.
-    local useRemote = cfg.openai_api_key ~= ""
-
-    -- SetConfig before Init: the worker pool is sized from the config at Init time
-    if not useRemote then
+    -- SetConfig first: the worker pool is sized from it at Init, and the mode
+    -- probe and capture gate read backend and VAD settings from it. Remote
+    -- mode never sent it, so it still does not.
+    if cfg.openai_api_key == "" or cfg.capture_only == true then
         auris.SetConfig(buildWhisperConfig(cfg))
     end
+    if not startModule(cfg) then return end
 
-    -- _G.__AurisInitDone survives lua_refresh (unlike the Auris table which is
-    -- re-declared each run). Skip Init() when the C++ module is already running.
-    if not _G.__AurisInitDone then
-        if not auris.Init(cfg.model, useRemote) then
-            ErrorNoHalt("[Auris] Failed to init (model: " .. tostring(cfg.model) .. ")\n")
-            return
-        end
-        _G.__AurisInitDone = true
-    end
-
-    -- Capture fidelity is not a whisper setting: it changes what lands in the
-    -- buffer, so it applies to both backends and to anything reading the audio
-    -- with FlushRaw. Guarded so an older module binary still boots.
+    -- Capture fidelity changes what lands in the buffer, so it applies to every
+    -- mode. Guarded so an older module binary still boots.
     if isfunction(auris.SetPreserveTimeline) then
         auris.SetPreserveTimeline(cfg.preserve_timeline == true)
     end
 
     auris.Debug(cfg.debug)
-
+    -- __AurisMode is missing only after a hot refresh from a pre-capture Lua
+    Auris._mode = _G.__AurisMode or (cfg.openai_api_key ~= "" and "remote" or "local")
     Auris._ready = true
-    print("[Auris] v" .. (auris.VERSION or "?") .. " ready")
+    print("[Auris] v" .. (auris.VERSION or "?") .. " ready (" .. Auris._mode .. ")")
 end

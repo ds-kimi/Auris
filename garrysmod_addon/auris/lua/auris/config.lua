@@ -341,6 +341,17 @@ return {
     -- Addons can also flip this at runtime with auris.SetPreserveTimeline(bool).
     preserve_timeline = false,
 
+    -- Capture-only mode: intercept voice and hand each finished utterance's
+    -- audio to addons through the Auris_Voice hook, without loading whisper,
+    -- ONNX or a worker pool, and without needing any model file. For servers
+    -- that only want the audio (replay addons such as Chronos). Nothing is
+    -- transcribed, so Auris_Transcription never fires and the bundled logger,
+    -- subtitles and discord submodules stay silent. Overrides openai_api_key.
+    -- Auris also falls back to this mode on its own when the local backend is
+    -- selected but its model file is missing or the CPU lacks AVX2, and says
+    -- so in the console. ConVar: auris_capture_only.
+    capture_only = false,
+
 
     -- =========================================================================
     -- REMOTE BACKEND (OpenAI)

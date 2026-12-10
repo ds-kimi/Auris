@@ -23,6 +23,7 @@ end
 ---@param key integer|nil
 local function dispatchResult(sid, text, audio, key)
     local ply = Auris.PlayerForResult(sid, key)
+    Auris.FireVoice(ply, sid, audio, key)
     hook.Run("Auris_Transcription", ply, sid, text, audio)
 end
 

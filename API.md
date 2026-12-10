@@ -23,6 +23,16 @@ end)
 
 > **Note:** Internally Auris fires `hook.Run("Auris_Transcription", ...)`. Do not use `hook.Add` on this hook directly — `Auris.Subscribe` adds duplicate-detection and namespacing that raw `hook.Add` skips.
 
+## Receiving Audio Only
+
+If you need the audio but not the text (replay, archival), use `Auris.SubscribeVoice`. It works in every mode, including capture-only, where no model is loaded and `Auris_Transcription` never fires.
+
+```lua
+Auris.SubscribeVoice("MyAddon_Replay", function(ply, steamid64, audio, key)
+    -- audio is never nil here
+end)
+```
+
 ---
 
 ## Filtering — Two Levels
@@ -130,7 +140,9 @@ Auris ships with two backends selected by `config.lua`:
 - **Local (default)** — `openai_api_key = ""`, runs whisper.cpp on the server host.
 - **Remote** — `openai_api_key = "sk-..."`, forwards each clip to OpenAI's `/v1/audio/transcriptions`.
 
-Both fire the same hook with identical arguments. In remote mode the `audio` hook arg is still supplied — it is the exact PCM sent to OpenAI — so audio-archival submodules (e.g. [auris-discord](../auris-discord/)) work unchanged.
+- **Capture** — `capture_only = true`, or automatically when the local model file is missing. No transcription: only `Auris_Voice` fires. See README, "Capture-only mode".
+
+Both transcribing backends fire the same hook with identical arguments. In remote mode the `audio` hook arg is still supplied — it is the exact PCM sent to OpenAI — so audio-archival submodules (e.g. [auris-discord](../auris-discord/)) work unchanged.
 
 ---
 
@@ -150,6 +162,22 @@ Auris.Subscribe(name, callback, filter)
 
 -- Remove a listener.
 Auris.Unsubscribe(name)
+
+-- Raw audio listener: fires once per finished utterance in every mode
+-- (local, remote, capture). callback(ply, steamid64, audio, key):
+--   ply     Player or nil (left before delivery)
+--   audio   raw 16 kHz mono float32 PCM, never nil (no audio = no call)
+--   key     voice buffer key (negative entity index for sv_lan speakers)
+-- Local and remote modes fire it right before Auris_Transcription with the
+-- same clip, so it arrives once the clip is transcribed. Clips the speech gates
+-- drop fire neither hook. Capture mode fires it as soon as the speaker stops.
+-- filter is optional, same args as callback. Hook name: "Auris_Voice".
+Auris.SubscribeVoice(name, callback, filter)
+Auris.UnsubscribeVoice(name)
+
+-- "local" (whisper/ONNX), "remote" (OpenAI) or "capture" (audio only).
+-- nil until boot succeeded. Fixed for the life of the module.
+Auris.Mode()
 
 -- Returns a shallow copy of the active config table. Do not mutate it.
 -- Keys: model, threads, language, debug, print_progress, print_timestamps,
@@ -191,6 +219,16 @@ These are exposed directly on the `auris` module table (lowercase), not on the `
 -- Use this to capture audio without transcribing — save to disk, forward to a
 -- custom ASR endpoint, etc.
 auris.FlushRaw(key)
+
+-- Same as FlushRaw, but the clip must pass the energy gate and (when its
+-- model file exists) the Silero gate first; nil when they reject it. Never
+-- cropped. Capture mode delivers through this.
+auris.FlushCapture(key)
+
+-- Probes behind the automatic capture fallback. LocalModelPresent reads the
+-- backend from the config, so call it after auris.SetConfig.
+auris.CpuSupported()
+auris.LocalModelPresent(modelPath)
 
 -- Keeps silence in captured audio so a clip is as long as it took to speak.
 -- Off by default. See "Capturing audio on a timeline" below.

@@ -6,6 +6,7 @@ Auris = Auris or {}
 Auris._ready  = false
 Auris._config = {}
 Auris._filter = nil
+Auris._mode   = nil
 
 -- Pass nil to clear the filter and transcribe everyone.
 ---@param fn fun(ply: Player): boolean|nil

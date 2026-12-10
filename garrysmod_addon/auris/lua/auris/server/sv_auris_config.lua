@@ -72,6 +72,7 @@ local DEFAULTS = {
 
     -- capture
     preserve_timeline = false,
+    capture_only      = false,
 
     -- remote backend
     openai_api_key = "",
@@ -94,6 +95,7 @@ local function registerConVars(cfg)
     CreateConVar("auris_language", tostring(cfg.language), FCVAR_ARCHIVE, "Transcription language code")
     CreateConVar("auris_affinity", cfg.affinity and "1" or "0", FCVAR_ARCHIVE, "Keep workers off the game tick core")
     CreateConVar("auris_backend",  tostring(cfg.backend),  FCVAR_ARCHIVE, "Local engine: whisper or onnx (64-bit only)")
+    CreateConVar("auris_capture_only", cfg.capture_only and "1" or "0", FCVAR_ARCHIVE, "Deliver voice audio only, never load a speech model")
     CreateConVar("auris_debug",    cfg.debug and "1" or "0", FCVAR_ARCHIVE, "Enable Auris debug output")
 end
 
@@ -106,6 +108,7 @@ local function applyConVarOverrides(cfg)
     cfg.backend  = GetConVar("auris_backend"):GetString()         or cfg.backend
     cfg.debug    = GetConVar("auris_debug"):GetBool()
     cfg.affinity = GetConVar("auris_affinity"):GetBool()
+    cfg.capture_only = GetConVar("auris_capture_only"):GetBool()
 end
 
 function Auris.LoadConfig()
