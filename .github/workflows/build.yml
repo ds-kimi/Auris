@@ -149,7 +149,8 @@ jobs:
         shell: bash
         run: |
           cd garrysmod_common
-          git fetch origin x86-64-support-sourcesdk
+          # pinned: upstream 2026-11-22 needs premake multiprocessorcompile (beta4 lacks it)
+          git fetch origin f77a18d86f780a59ea30e4237016b05b790d4b70
           git checkout -B x86-64-support-sourcesdk FETCH_HEAD
           git submodule update --init --recursive
 
@@ -383,7 +384,8 @@ jobs:
       - name: Switch garrysmod_common to x86-64-support-sourcesdk
         run: |
           cd garrysmod_common
-          git fetch origin x86-64-support-sourcesdk
+          # pinned: upstream 2026-11-22 needs premake multiprocessorcompile (beta4 lacks it)
+          git fetch origin f77a18d86f780a59ea30e4237016b05b790d4b70
           git checkout -B x86-64-support-sourcesdk FETCH_HEAD
           git submodule update --init --recursive
 
@@ -545,7 +547,8 @@ jobs:
         shell: bash
         run: |
           cd garrysmod_common
-          git fetch origin x86-64-support-sourcesdk
+          # pinned: upstream 2026-11-22 needs premake multiprocessorcompile (beta4 lacks it)
+          git fetch origin f77a18d86f780a59ea30e4237016b05b790d4b70
           git checkout -B x86-64-support-sourcesdk FETCH_HEAD
           git submodule update --init --recursive
 
@@ -649,7 +652,8 @@ jobs:
       - name: Switch garrysmod_common to x86-64-support-sourcesdk
         run: |
           cd garrysmod_common
-          git fetch origin x86-64-support-sourcesdk
+          # pinned: upstream 2026-11-22 needs premake multiprocessorcompile (beta4 lacks it)
+          git fetch origin f77a18d86f780a59ea30e4237016b05b790d4b70
           git checkout -B x86-64-support-sourcesdk FETCH_HEAD
           git submodule update --init --recursive
 
